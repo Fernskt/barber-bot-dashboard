@@ -2,10 +2,11 @@ import type { PropsWithChildren } from 'react';
 import { Button, Stack } from 'rsuite';
 import { useNavigate } from 'react-router-dom';
 import { SidebarNav } from '../components/app-shell/sidebar-nav';
-import { clearFakeSession } from '../utils/session';
+import { useAuth } from '../context/auth-context';
 
 export function AdminLayout({ children }: PropsWithChildren) {
   const navigate = useNavigate();
+  const { logout, user } = useAuth();
 
   return (
     <div className="admin-shell">
@@ -24,11 +25,12 @@ export function AdminLayout({ children }: PropsWithChildren) {
             <h3>Operación diaria de la barbería</h3>
           </div>
           <Stack spacing={12}>
+            {user && <div className="status-pill">{user.email}</div>}
             <div className="status-pill">API: {import.meta.env.VITE_API_URL ?? 'http://localhost:3000'}</div>
             <Button
               appearance="subtle"
               onClick={() => {
-                clearFakeSession();
+                logout();
                 navigate('/login');
               }}
             >

@@ -8,10 +8,17 @@ import { BusinessConfigPage } from '../pages/business-config-page';
 import { CustomersPage } from '../pages/customers-page';
 import { LoginPage } from '../pages/login-page';
 import { NotFoundPage } from '../pages/not-found-page';
-import { isFakeSessionEnabled } from '../utils/session';
+import { useAuth } from '../context/auth-context';
+import { Loader } from 'rsuite';
 
 function ProtectedRoute() {
-  if (!isFakeSessionEnabled()) {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <Loader center size="lg" content="Cargando..." />;
+  }
+
+  if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 

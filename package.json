@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@rsuite/icons": "^1.4.0",
+    "@supabase/supabase-js": "^2.101.1",
     "@tanstack/react-query": "^5.66.8",
     "axios": "^1.8.4",
     "dayjs": "^1.11.13",
